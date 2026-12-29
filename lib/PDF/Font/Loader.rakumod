@@ -13,13 +13,17 @@ use PDF::Font::Loader::Dict :&load-font-opts;
 
 proto method load-font($?: |c) is export(:load-font) {*};
 
-multi sub find-afm(IO:D $file where .extension ~~ 'pfa'|'pfb') {
-    my $afm-file = $file.path.subst(/'.pf'[a|b]$/, '.afm');
-    $afm-file.IO.e ?? $afm-file !! Str;
+multi sub find-afm(
+    IO:D $file where .extension ~~ 'pfa'|'pfb',
+    $afm-file  where .IO.e = $file.path.subst(/'.pf'[a|b]$/, '.afm'),
+) {
+    $afm-file;
 }
-multi sub find-afm(IO:D $file where .extension ~~ 'PFA'|'PFB') {
-    my $afm-file = $file.path.subs(/'.PF'[A|B]$/, '.AFM');
-    $afm-file.IO.e ?? $afm-file !! Str;
+multi sub find-afm(
+    IO:D $file where .extension ~~ 'PFA'|'PFB',
+    $afm-file  where .IO.e = $file.path.subs(/'.PF'[A|B]$/, '.AFM'),
+) {
+    $afm-file;
 }
 multi sub find-afm($) { Str }
 
